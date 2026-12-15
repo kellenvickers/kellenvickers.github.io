@@ -20,3 +20,10 @@ body {
   text-align: center;
   overflow: hidden;
 }
+body {
+ background-image: url("https://wall.alphacoders.com/big.php?i=1416336");
+ background-color: #cccccc;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
