@@ -78,17 +78,17 @@ function handleProjectileCollisions() {
 function handleHallebotGenericCollisions() {
   // TODO 9: Handle collisions between Hallebot and game objects
 
-for(var i = 0; i < gameObjects.length; i++){
-  var currentObject = gameObjects[i];
-  if(currentObject !== "platform"){
-    if(isGenericCollision(currentObject)){
-      handleHallebotGenericCollision(i);
+  for(var i = 0; i < gameObjects.length; i++){
+    var currentObject = gameObjects[i];
+    if(currentObject !== "platform"){
+      if(isGenericCollision(currentObject)){
+        handleHallebotGenericCollision(i);
+      }
+
     }
 
+
   }
-
-
-}
   // start the death animation once health runs out
   if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
     currentAnimationType = animationTypes.frontDeath;

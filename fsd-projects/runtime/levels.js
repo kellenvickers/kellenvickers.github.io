@@ -3,11 +3,11 @@
 const LEVELS = [
   {
     name: "Level 1",
-    speed: 2,
+    speed: 5,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1800, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 2000, y: groundY - 50 },
+      { type: "enemy", kind: "evilFortniteCeo", x: 1800, y: groundY },
+      { type: "powerup", kind: "powerup1", x: 2000, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -31,16 +31,16 @@ const LEVELS = [
         hp: 0,
       },
 
-      { type: "goal", kind: "flag", x: 1000, y: groundY },
+      { type: "goal", kind: "flag", x: 2500, y: groundY },
     ],
   },
   {
     name: "Level 2",
-    speed: 3,
+    speed: 7,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
+      { type: "obstacle", kind: "spikes", x: 1000, y: groundY },
+      { type: "enemy", kind: "karen", x: 1600, y: groundY },
+      { type: "powerup", kind: "powerup2", x: 2000, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -69,11 +69,11 @@ const LEVELS = [
   },
       {
     name: "Level 3",
-    speed: 3,
+    speed: 9,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
+      { type: "enemy", kind: "enemy1", x: 1600, y: groundY },
+      { type: "powerup", kind: "powerup3", x: 1600, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -129,8 +129,8 @@ const DEFAULT_VALUES = {
     },
   },
   enemy: {
-    bug: {
-      imageUrl: "images/interactable/bug.png",
+    evilFortniteCeo: {
+      imageUrl: "images/interactable/evil fortnite ceo.png",
       width: 75,
       height: 75,
       hitWidth: 75,
@@ -143,13 +143,48 @@ const DEFAULT_VALUES = {
       contactScoreChange: 0,
       projectileHealthChange: 0,
       projectileScoreChange: 50,
-      hp: 3,
+      hp: 1,
+      collect: false,
+    },
+     
+    karen: {
+      imageUrl: "images/interactable/karen.png",
+      width: 75,
+      height: 75,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 1,
+      collect: false,
+    },
+    enemy1: {
+      imageUrl: "images/interactable/enemy1.png",
+      width: 75,
+      height: 75,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 1,
       collect: false,
     },
   },
   powerup: {
-    healthUp: {
-      imageUrl: "images/interactable/health-up.png",
+    powerup1: {
+      imageUrl: "images/interactable/powerup.png",
       width: 32,
       height: 32,
       hitWidth: 32,
@@ -165,6 +200,46 @@ const DEFAULT_VALUES = {
       hp: 0,
       collect: true,
     },
+    powerup2: {
+  
+      imageUrl: "images/interactable/powerup2.png",
+      width: 32,
+      height: 32,
+      hitWidth: 32,
+      hitHeight: 32,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 32,
+      contactHealthChange: +20,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 0,
+      hp: 0,
+      collect: true,
+    },
+    
+  
+  
+    powerup3: {
+      imageUrl: "images/interactable/powerup3.jpg",
+      width: 32,
+      height: 32,
+      hitWidth: 32,
+      hitHeight: 32,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 32,
+      contactHealthChange: +20,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 0,
+      hp: 0,
+      collect: true,
+    },
+    
+  
   },
   goal: {
     flag: {
